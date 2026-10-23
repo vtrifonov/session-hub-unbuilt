@@ -1,0 +1,59 @@
+unbuilt: 1
+name: session-hub
+origin: extracted-from-private-implementation
+reference_impl: private
+summary: A private, phone-friendly control plane for coding-agent sessions in a terminal multiplexer, with verified accounts, quota and guarded controls.
+interview: partial
+license: MIT
+original_effort: XL
+implementation_terms: "Tell me if you build it. Never weaken the fail-closed guards."
+has_ui: true
+platforms:
+  - macos
+  - ios
+  - web
+original_stack:
+  - node
+  - swift
+  - swiftui
+substitutions:
+  - terminal-multiplexer
+  - agent-hooks
+  - quota-source
+  - account-profiles
+  - agent-launcher
+  - private-network
+  - push-delivery
+  - code-host
+  - os-services
+modules:
+  - id: SESS
+    path: modules/session-inventory
+    maturity: shipped
+  - id: QUOTA
+    path: modules/quota-advisor
+    maturity: shipped
+  - id: SWITCH
+    path: modules/account-switching
+    maturity: shipped
+  - id: CONV
+    path: modules/conversation-view
+    maturity: shipped
+  - id: SEND
+    path: modules/prompt-delivery
+    maturity: shipped
+  - id: TERM
+    path: modules/remote-terminal
+    maturity: shipped
+  - id: ACCESS
+    path: modules/private-access
+    maturity: shipped
+  - id: NOTIFY
+    path: modules/notifications
+    maturity: shipped
+  - id: CLIENT
+    path: modules/native-clients
+    maturity: partial
+  - id: PRBAR
+    path: modules/review-extension
+    maturity: partial
