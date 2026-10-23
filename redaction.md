@@ -25,4 +25,4 @@ Removed names are replaced with role words in prose, such as "the coding agent",
 
 ## Public hosts
 
-`public_hosts` has 1 entry.
+`public_hosts` has 0 entries.
