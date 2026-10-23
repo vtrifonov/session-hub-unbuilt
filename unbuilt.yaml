@@ -26,6 +26,8 @@ substitutions:
   - push-delivery
   - code-host
   - os-services
+public_hosts:
+  - github.com
 modules:
   - id: SESS
     path: modules/session-inventory

@@ -6,7 +6,7 @@ This instance was extracted from a private implementation. No code, configuratio
 
 - Configuration values, including policy files, service definitions and launch settings.
 - Hostnames, IP addresses, ports, internal URLs and the private network's device names.
-- Emails, people's names and the author's handle.
+- Emails and people's names. The author's chosen public handle appears only in the link to the unbuilt format repository.
 - The employer's name, the account and profile aliases, and organization names.
 - Ticket and issue keys, commit references and dates of internal deployments.
 - Home paths, bundle and extension identifiers, and service labels.
@@ -25,4 +25,4 @@ Removed names are replaced with role words in prose, such as "the coding agent",
 
 ## Public hosts
 
-`public_hosts` has 0 entries.
+`public_hosts` has 1 entry.
