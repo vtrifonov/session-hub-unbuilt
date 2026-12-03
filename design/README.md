@@ -1,6 +1,6 @@
 # Design
 
-Five surfaces share one hub API: a phone-first web dashboard, a web terminal, a desktop menu bar client, a native phone app, and a browser extension on pull request pages. No images are included; the descriptions are enough to build from. Diagrams of how the parts connect are in [architecture.md](architecture.md).
+Five surfaces share one hub API: a phone-first web dashboard, a web terminal, a desktop menu bar client, a native phone app, and a browser extension on pull request pages. No images are included; the descriptions are enough to build from. Diagrams of how the parts connect are in the repository README.
 
 Every surface shows unknown, stale and refused states in words, never as zero, empty or silence.
 
