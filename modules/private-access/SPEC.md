@@ -1,6 +1,6 @@
 # Private access, pairing and persistent service
 
-- **ACCESS-1** (MUST) (inferred) Bind HTTP to the loopback interface only and refuse any other bind address; the private network's serve route is the only supported general remote path.
+- **ACCESS-1** (MUST) (inferred) Bind the general HTTP listener to the loopback interface only and refuse any other bind address; the private network's serve route is the only supported general remote path, and the local-network listener of ACCESS-17 serves enrolled native devices only.
 - **ACCESS-2** (MUST) (inferred) Require an opaque, expiring hub session on every data route, HTTP-only and strict same-site, with an idle limit and an absolute limit, plus an exact origin check and an anti-forgery token on every mutation.
 - **ACCESS-3** (MUST) (inferred) Pair a browser only with a high-entropy, single-use challenge that lives for a couple of minutes and can be created only through the local control socket; rate-limit failed exchanges and cap pending records.
 - **ACCESS-4** (MUST) (inferred) Accept local administration only on an owner-only local socket with a fixed command set (pair, open, approve, list devices, revoke one, revoke all), never executing shell input.
@@ -16,9 +16,13 @@
 - **ACCESS-14** (SHOULD) Reclaim an orphaned control socket or lock left by a crash, but never one with a live listener.
 - **ACCESS-15** (MAY) Sign in a browser on the same machine automatically on a direct loopback connection with matching host and origin and no proxy headers, accepting that any local process can do the same.
 - **ACCESS-16** (MAY) Give the pinned phone its own small session cap so repeated sign-ins cannot push out other devices.
+- **ACCESS-17** (MUST) (inferred) Serve the native phone app on a separate local-network HTTPS listener only to devices enrolled with a dedicated access key: a one-use ticket of a couple of minutes from the local control path, possession proof, a fingerprint the owner confirms at the computer, a durable enrollment record with its own revocation, and a key separate from the biometric approval key.
+- **ACCESS-18** (MUST) (inferred) Never trust a discovered name or address as identity: the phone accepts the local route only after normal certificate validation, a chain that belongs to the paired hub's own certificate authority and the hub's stable identity, and keeps origin checks, anti-forgery tokens and terminal authorization on that route.
+- **ACCESS-19** (SHOULD) Keep the hub running and the local-network route usable while the private network is stopped, through restarts, sleep, address changes and network changes.
 
 ## Excluded
 
-- Public internet exposure, public tunnels and direct port forwarding.
+- Public internet exposure, public tunnels, direct port forwarding and relays through a public host.
+- Local-network access for browsers; only the enrolled native app uses that route.
 - Changes to network-wide access policy; the pin is enforced by the hub.
 - Changes to operating-system trust stores, and automatic deletion of conflicting files during install.

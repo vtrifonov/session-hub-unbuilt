@@ -17,6 +17,8 @@
 - **TERM-15** (MAY) Create a default shell in a chosen workspace with a single-use creation ticket of about a minute, rechecking the workspace and never retrying an uncertain creation.
 - **TERM-16** (MAY) Rename the exact tab to a short single-line title without sending any shell text.
 - **TERM-17** (MAY) Link between a session's detail and its terminal in both directions, without sending input or moving focus.
+- **TERM-18** (SHOULD) (inferred) Report every write the terminal view makes to a surface as an activity signal, so the inventory re-reads that session instead of reusing its last reading.
+- **TERM-19** (SHOULD) (inferred) When joining conversation history above live output, drop only rows the live screen repeats and keep unmatched history.
 
 ## Excluded
 

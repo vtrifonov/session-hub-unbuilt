@@ -132,3 +132,19 @@ Covers: TERM-16
 - Given a rename to a blank, multi-line or overlong title
 - When it is submitted
 - Then it is rejected and a valid rename keeps existing links working
+
+## Terminal writes wake the inventory
+
+Covers: TERM-18
+
+- Given an idle session whose reading is being reused
+- When the operator types into its terminal from the phone
+- Then the next poll re-reads that session
+
+## History keeps what the screen does not repeat
+
+Covers: TERM-19
+
+- Given conversation history whose last rows also appear on the live screen
+- When the view joins them
+- Then only the repeated rows are dropped

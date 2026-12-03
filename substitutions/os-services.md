@@ -9,6 +9,7 @@ The desktop operating system's per-user service manager to keep the hub running 
 - A per-user background service that restarts on login and on crash, installable and removable by a script with a preview.
 - A secret store that keeps a symmetric key out of files and process arguments, and fails fast instead of blocking on an interactive prompt when unattended.
 - A status surface on the desktop for the glanceable client.
+- For heavy jobs: the short-term load average, and process lookups that return a start time as well as an ID, so a reused process ID is never taken for a live holder; atomic file creation for slot records.
 
 ## Known alternatives
 

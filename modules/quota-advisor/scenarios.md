@@ -101,3 +101,45 @@ Covers: QUOTA-11
 - When a recommendation is requested
 - Then every candidate carries the unsupported-policy reason and no account is offered
 - And the service status reports the policy as unsupported, not as exhaustion
+
+## The second agent's usage is shown apart
+
+Covers: QUOTA-13
+
+- Given the second coding agent reports one weekly window
+- When the usage tiles render
+- Then a separate entry shows that window only
+- And it is never recommended, never offered as a switch target and does not change the lowest-remaining summary
+
+## Old limit errors are not current limits
+
+Covers: QUOTA-14
+
+- Given a session's last turn was a usage-limit error whose reset passed an hour ago
+- When the inventory classifies it
+- Then it is not shown as waiting for quota
+
+## A limited session continues after the reset
+
+Covers: QUOTA-15, INV-11
+
+- Given a session stopped at a limit whose structured record names a reset time with a time zone
+- When the reset time plus a short margin has passed and the session is idle with an empty composer
+- Then the hub sends one fixed continuation message through the guarded send path
+- And a session with a typed draft, a pending question or a reset written in an unsupported form gets nothing
+
+## Every session of an exhausted account is told
+
+Covers: QUOTA-16
+
+- Given an account runs out while three of its sessions are open, one of them idle
+- When the latest reset passes
+- Then each of the three receives one neutral message once its transcript shows a completed turn or a limit stop
+
+## Session counts per account
+
+Covers: QUOTA-17
+
+- Given an account with four connected sessions, two of them working
+- When its tile renders
+- Then it shows four connected and two working

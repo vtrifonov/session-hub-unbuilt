@@ -1,16 +1,20 @@
 # Known failures
 
-Entries for the session inventory and quota advisor were confirmed by the author. The rest were collected from the source's design records, runbooks and commit history, and the author has not reviewed them one by one.
+Entries for the session inventory and quota advisor were confirmed by the author, except the ones marked (later) under those headings. The rest, including every (later) entry, were collected from the source's design records, runbooks and commit history, and the author has not reviewed them one by one.
 
 ## Session inventory
 
 - **Resume metadata as correlation.** The multiplexer exposes resume metadata for a surface, and it looked like a way to tie a surface to a conversation. It is not proof that the running process belongs to that conversation, so it was ruled out as an identity source.
 - **Identity from titles, folders or process IDs.** Early correlation from tab titles, working folders and process arguments mislabeled sessions, and kept mislabeling them after renames and restarts. This is why an explicit, agent-emitted lifecycle hook became the only accepted identity source.
+- **(later) Probing every session every poll.** With about thirty open sessions, re-reading every screen, capability list and process table every few seconds cost the hub, the multiplexer and the laptop's battery hours of processor time a day. Reusing a quiet session's reading until an activity signal arrives replaced it.
 
 ## Quota advisor
 
 - **Readings past their reset.** A window whose reset time had already passed still carried its old percentage, so an account looked exhausted or full when it was neither. Such a window is now ineligible until a fresh reading arrives.
 - **Model-scoped limits.** Per-model allowance windows were never read, so the advisor cannot claim a model's allowance permits use. Rather than guess, an account whose policy names specific models is treated as ineligible.
+- **(later) Continuation keyed on the last turn.** Continuing only sessions whose latest turn was still the limit error missed a real limit stop followed by ordinary status replies. Treating the account's exhaustion as the event and remembering its live sessions replaced it.
+- **(later) Old limit errors as waits.** An expired limit error, and a wait whose process had exited, kept sessions marked as waiting for quota.
+- **(later) Polling usage to detect recovery.** Usage caches may refresh only while requests flow, so they cannot reliably show that a fully blocked account has recovered; the agent's own reset time is used instead.
 
 ## Account switching
 
@@ -52,6 +56,8 @@ Entries for the session inventory and quota advisor were confirmed by the author
 - **Outage answered as forbidden.** A verification outage mid-request answered forbidden instead of unavailable.
 - **Leftover lock after a crash.** A stale lock or socket blocked the next start; the recovery removes only those two files, never auth state.
 - **Reinstall dropped an edit.** Regenerating the service definition silently dropped an operator's environment edit, including the approval kill switch.
+- **Private network on the phone all day.** Keeping the private network running on the phone drained its battery, which is why the local-network route exists.
+- **Networks that isolate clients.** On some shared networks, local discovery finds the computer but every direct connection to it is dropped. The local route cannot work there; a relay through a public host was considered and left out of this spec.
 
 ## Notifications
 
@@ -67,8 +73,24 @@ Entries for the session inventory and quota advisor were confirmed by the author
 - **Cold returns.** Backgrounding wiped the terminal frame, history and draft, and a hung read could survive a background trip.
 - **Signing mismatch.** Desktop notification setup failed because the signing identity did not match the app identity, and looked like a user denial.
 - **Stale launch requirement.** After an upgrade, the desktop kept the previous executable's launch requirement until the login service was reloaded.
+- **A busy menu bar.** The menu bar app republished an unchanged view every few seconds and ran per-second timers with its panel closed, using a noticeable share of the processor all day.
 
 ## Review extension
 
 - **Silent held sends.** A blocked conversation turned every extension send into a held send that retried about every two seconds and would have expired silently; this led to the guard warning, release and send history.
 - **One-click sends behind a queued one** were refused as editor conflicts, which led to holding timing refusals and sending them in order.
+- **A green check is not mergeable.** The code host's passing-checks mark showed on pull requests that were unapproved, behind, conflicting or had open threads, which led to the strict mergeable rule.
+- **A fixed hold between waves.** Holding the next automatic wave for a fixed hour either sent into a session still working or waited long after it finished; holding on evidence of progress replaced it.
+- **Host-signed merges as foreign commits.** Merge commits the code host creates from its own web page were first read as commits by someone else and blocked auto-merge.
+- **Clicks for every bot review.** Over one month the owner made hundreds of manual address, fix-check, conflict and clean-up clicks, most of them for bot reviews and minutes after they landed, which is why those events became automatic sends.
+
+## Owner questions
+
+- **Delivered answers stuck in the queue.** Delivered answers stayed open until the agent acknowledged them, so cards piled up; delivery now moves them to done and the acknowledgement is recorded separately.
+- **A custom answer button nobody found.** A separate free-text button below the options was missed; it became the last row of the option list.
+- **A missing history record proves nothing.** An answer whose delivery record was gone was first treated as never sent, but records can be deleted or pruned, so it is now uncertain and resent only by the owner.
+
+## Heavy jobs
+
+- **Foreground waits in the agent's turn.** A long wait inside a foreground command stalls the agent's turn; a foreground command that cannot start is now denied and rerun in the background.
+- **Subagents in the background.** Subagents cannot run background commands reliably, so they get a short foreground wait and a retry-once rule instead.

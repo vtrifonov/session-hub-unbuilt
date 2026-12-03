@@ -124,3 +124,28 @@ Covers: ACCESS-15, ACCESS-16
 - When it opens the dashboard
 - Then it is signed in as this machine without pairing
 - And repeated sign-ins by the pinned phone never evict other devices' sessions
+
+## Native enrollment for the local route
+
+Covers: ACCESS-17, ACCESS-1
+
+- Given the owner creates a one-use enrollment ticket at the computer
+- When the phone app enrolls with a new access key and the owner confirms its fingerprint at the computer
+- Then the device can use the local-network listener
+- And a browser on the same network is refused there
+
+## Discovery is not identity
+
+Covers: ACCESS-18, INV-8
+
+- Given another device on the network announces itself with the hub's name
+- When the phone connects to it
+- Then the certificate chain does not match the paired hub's authority and the phone refuses the route
+
+## The local route survives the private network
+
+Covers: ACCESS-19
+
+- Given the private network is stopped and the computer's address changes after sleep
+- When the phone returns to the app
+- Then it reconnects over the local network

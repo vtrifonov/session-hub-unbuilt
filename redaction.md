@@ -12,7 +12,8 @@ This instance was extracted from a private implementation. No code, configuratio
 - Home paths, bundle and extension identifiers, and service labels.
 - Secrets in any form, including key files and team identifiers.
 - Account-specific numbers such as quotas, plan sizes and prices. The timing and size magnitudes that remain are design constants of the original, given as rough values.
-- Company and product names of the coding agent, the terminal multiplexer, the private network, the code host, the work tracker, the browser, the push services and the operating-system features.
+- Company and product names of the coding agent, the second coding agent, the terminal multiplexer, the private network, the code host, the work tracker, the browser, the push services, the reviewer bots, the build and test tools, the agent skills and plugins, and the operating-system features.
+- Repository names, the employer's internal platforms, and the names of the review and pipeline agents.
 
 ## Replacement convention
 

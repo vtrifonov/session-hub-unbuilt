@@ -17,6 +17,8 @@
 - **SEND-15** (SHOULD) Keep history for about thirty days counted from each record's final state, following conversation identity across launchers and readable after the surface is gone.
 - **SEND-16** (MAY) Hold sends refused only for timing, such as a busy composer or a guard that will clear, in memory per session and retry them in order as fresh commands for up to about half an hour; drop them on restart or when the guard turns ambiguous, and record each as not sent.
 - **SEND-17** (MAY) Attribute messages the hub itself composes to a reserved system actor, never to a device.
+- **SEND-18** (SHOULD) (inferred) Treat a transcript that does not exist yet as unwritten and a whitespace-only composer as empty, so a freshly started session can take its first prompt.
+- **SEND-19** (MUST) (inferred) Route every message the hub composes itself (owner answers, automatic pull request sends, quota continuations) through the same guarded send path as an operator's prompt, with the same single-intent rule, write-started record and no-retry rule.
 
 ## Excluded
 

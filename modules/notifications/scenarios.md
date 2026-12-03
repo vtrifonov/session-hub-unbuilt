@@ -117,3 +117,20 @@ Covers: NOTIFY-15
 - Given an expanded banner offering options
 - When the operator picks one
 - Then a fresh biometric check is required before it is sent, and a watch offers no approve action
+
+## Each push kind has its own line
+
+Covers: NOTIFY-16
+
+- Given a push for an owner question
+- When it is sent to the native app
+- Then it carries the question link pattern and the fixed question alert line
+- And a link that matches no known pattern opens the session list
+
+## A tap reuses the open page
+
+Covers: NOTIFY-17
+
+- Given the dashboard is already open on the phone
+- When the operator taps a push
+- Then the open page moves to the target instead of opening another page

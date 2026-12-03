@@ -15,6 +15,8 @@
 - **NOTIFY-13** (SHOULD) Give waiting pushes a lifetime of about an hour, so phones that just locked still receive them.
 - **NOTIFY-14** (SHOULD) Strip escape and invisible characters from rich text, redact token-shaped secrets and cut it to a fixed length.
 - **NOTIFY-15** (MAY) Let the operator decline or choose an option from the expanded banner after a fresh biometric check; a watch may decline or choose but never approve.
+- **NOTIFY-16** (MUST) (inferred) Give each push target kind (waiting session, owner question) its own link pattern and fixed alert line on the native push, accept only those patterns, and fall back to the session list for anything else.
+- **NOTIFY-17** (SHOULD) Let an already open page handle a notification tap in place, and never land a tap on a triage card tab.
 
 ## Excluded
 

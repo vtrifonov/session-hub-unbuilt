@@ -1,7 +1,8 @@
 # Constraints
 
 - The hub MUST run as a single-user service on the same desktop computer as the multiplexer and the agent, under the user's own account, not as a system service.
-- The HTTP listener MUST bind to the loopback interface only; remote reach MUST go through the private network's own serve feature.
+- The general HTTP listener MUST bind to the loopback interface only; remote reach MUST go through the private network's own serve feature, the pinned phone's private listener, or the local-network listener that accepts enrolled native devices only.
+- Agent hooks the hub installs (lifecycle observation, the question redirect, the heavy-job prefix) MUST fail open: a broken or slow hook leaves the agent's own behaviour unchanged, and each one is reversible through a preview-then-apply install.
 - Every data route MUST require an opaque, expiring hub session; local administration MUST go through an owner-only local socket that accepts a fixed command set and never executes shell input.
 - Every read of the multiplexer, the agent's transcripts or hook output MUST be bounded in size and time, and MUST expose only allowlisted fields.
 - Secrets at rest, such as the prompt-history key and device secrets, MUST live in the operating system's secret store or in owner-only files, never in the repository.

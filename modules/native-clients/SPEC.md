@@ -13,6 +13,15 @@
 - **CLIENT-11** (SHOULD) Poll pull requests at an adaptive pace and pause when the computer sleeps, locks or has been idle for a while.
 - **CLIENT-12** (SHOULD) Cover the phone app's content in the app switcher and keep phone copies on the phone only.
 - **CLIENT-13** (MAY) Show closed pull requests per repository in pages on the phone and offer opening the linked session from a pull request.
+- **CLIENT-14** (MUST) (inferred) Answer owner questions in the menu bar and the phone app under the same rules as the web card, sending every answer with the card's revision, showing session text verbatim, and pointing to the web page when a question carries a diagram.
+- **CLIENT-15** (MUST) (inferred) Let the menu bar change only these switches besides its own settings: the owner questions mode, the heavy-job limiter (enabling after a confirmation) and the global automatic-send and auto-merge switches; it still never sends a prompt, switches accounts or approves pairing.
+- **CLIENT-16** (MUST) (inferred) Let the phone app set the per-session automatic-send and auto-merge switches and the per-pull-request and whole-stack auto-merge marks, showing a refusal only on the screen that caused it and the server's own reason codes.
+- **CLIENT-17** (MUST) (inferred) Choose the phone app's route automatically: prefer a verified local-network route found by local service discovery and fall back to the private network, keeping one paired hub and device identity across routes so a route change never needs pairing again or clears the selected session.
+- **CLIENT-18** (SHOULD) Keep the phone's terminal reading close to the desktop's: same monospace text, colours, wrapping and cursor, smooth paging through long output, selection kept until dismissed, and a clear return to live output.
+- **CLIENT-19** (SHOULD) Raise a desktop alert, under the existing alert switch, when an observed pull request turns ready to merge, one per pull request and taking priority over a review alert in the same change, with a silent baseline.
+- **CLIENT-20** (SHOULD) Order pull requests by session and creation date, group stacked pull requests, and offer a terminal button on rows with a linked session.
+- **CLIENT-21** (SHOULD) Keep the menu bar idle when nothing changes: publish its view only on a real change and run per-second timers only while its panel is open.
+- **CLIENT-22** (MAY) Show tabs for owner questions and heavy jobs with count badges, polling each only while it is visible.
 
 ## Excluded
 

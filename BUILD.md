@@ -121,3 +121,51 @@ Covers: SESS-7, SESS-8, SESS-9, SESS-10, QUOTA-9, QUOTA-10, QUOTA-12, CONV-16, S
 Done when: an unknown agent build keeps monitoring with guarded controls disabled, the stored-contract suite passes, and a stuck guard older than a day raises an alert in service status.
 
 Effort: L
+
+## Milestone 16: Owner questions
+
+Covers: ASK-1, ASK-2, ASK-3, ASK-4, ASK-5, ASK-6, ASK-7, ASK-8, ASK-9, ASK-10, ASK-11, ASK-12, ASK-13, ASK-14, SEND-19, NOTIFY-16 (ASK)
+
+Done when: with the feature on, a session's question dialog is redirected to the hub, the owner answers it on the phone, the answer reaches the session once it is idle and is marked delivered from the transcript, and with the hub stopped the next dialog appears in the terminal.
+
+Effort: L
+
+## Milestone 17: Heavy-job limiter
+
+Covers: SLOTS-1, SLOTS-2, SLOTS-3, SLOTS-4, SLOTS-5, SLOTS-6, SLOTS-7, SLOTS-8, SLOTS-9, SLOTS-10, SLOTS-12 (SLOTS)
+
+Done when: three sessions start full test suites under a limit of two, the third waits in the background and starts by itself, the dashboard strip shows two in use and one waiting, and an unreadable limiter state runs every command without a slot.
+
+Effort: M
+
+## Milestone 18: Pull request automation
+
+Covers: PRBAR-15, PRBAR-16, PRBAR-17, PRBAR-18, PRBAR-19, PRBAR-25, PRBAR-26, INV-11 (PRBAR)
+
+Done when: a bot review on a pull request's current head starts one review wave in the linked session with no click, a click on the same item afterwards is told it was already sent, and a list row shows why a pull request cannot merge.
+
+Effort: L
+
+## Milestone 19: Auto-merge
+
+Covers: PRBAR-20, PRBAR-21, PRBAR-22, PRBAR-23, PRBAR-24, CLIENT-16 (PRBAR, CLIENT)
+
+Done when: a marked stack of two merges bottom-up by squash once both are clean, a foreign commit on a marked head is refused with a needs-you item, and turning auto-merge off withdraws every request the hub armed.
+
+Effort: L
+
+## Milestone 20: Local-network route and quota recovery
+
+Covers: ACCESS-17, ACCESS-18, CLIENT-17, QUOTA-13, QUOTA-14, QUOTA-15, SESS-12, CLIENT-14, CLIENT-15 (ACCESS, CLIENT, QUOTA, SESS)
+
+Done when: the enrolled phone app reaches the hub over the local network with the private network stopped, a session stopped at a limit receives one continuation message after its reset, and the second agent's usage shows as its own entry.
+
+Effort: L
+
+## Milestone 21: Remaining options
+
+Covers: ASK-15, ASK-16, ASK-17, ASK-18, ASK-19, ASK-20, ASK-21, ASK-22, SLOTS-11, SLOTS-13, SLOTS-14, SLOTS-15, SESS-13, SESS-14, SEND-18, QUOTA-16, QUOTA-17, NOTIFY-17, CLIENT-18, CLIENT-19, CLIENT-20, CLIENT-21, CLIENT-22, ACCESS-19, TERM-18, TERM-19, PRBAR-27, PRBAR-28, PRBAR-29, PRBAR-30, PRBAR-31, PRBAR-32, PRBAR-33, PRBAR-34 (all)
+
+Done when: thirty idle sessions mostly reuse their readings while a new permission prompt still shows within a couple of polls, a delivered question leaves the open queue with its receipt, and the menu bar's heavy-jobs tab turns the limiter on after a confirmation.
+
+Effort: L

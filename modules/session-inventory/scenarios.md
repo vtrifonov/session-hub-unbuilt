@@ -94,3 +94,28 @@ Covers: SESS-11
 - When the session list is shown
 - Then the session row marks that agents are out
 - And its detail names each subagent with its type and elapsed time
+
+## A nested run keeps the parent's identity
+
+Covers: SESS-12
+
+- Given a session bound to its conversation and account
+- When a nested agent run in the same surface emits its own start and stop events
+- Then the surface keeps the parent session's conversation and account
+
+## Quiet sessions are not re-probed
+
+Covers: SESS-13
+
+- Given thirty idle sessions with no activity signal
+- When several polls pass
+- Then most sessions reuse their last reading and far fewer screen reads start
+- And a permission prompt raised in one of them shows as waiting within a couple of polls
+
+## Background work counts as working
+
+Covers: SESS-14
+
+- Given a session whose turn ended while a background shell still runs
+- When the inventory classifies it
+- Then it counts as working, not idle

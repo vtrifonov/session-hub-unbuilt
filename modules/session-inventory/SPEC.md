@@ -11,6 +11,9 @@
 - **SESS-9** (SHOULD) Correlate a session that was already running when the hook was installed on its next submitted prompt or stop event.
 - **SESS-10** (SHOULD) Keep a stored-contract regression suite for the agent and multiplexer outputs the inventory reads; passing it does not certify an unseen build.
 - **SESS-11** (MAY) Show which sessions have subagents running, with each subagent's name, type and elapsed time.
+- **SESS-12** (MUST) (inferred) Keep a session's binding when a nested agent process in the same surface emits its own hook events; a nested run never takes over the surface's identity.
+- **SESS-13** (SHOULD) (inferred) Reuse a quiet session's last screen reading until an activity signal (a hook event, a write the hub or the terminal view made to that surface, a turn) says it may have changed, so dozens of idle sessions cost little; still catch a new permission prompt within a couple of polls, probe at bounded concurrency, and keep a kill switch that restores probing every session.
+- **SESS-14** (SHOULD) (inferred) Count an idle session that still runs background shells or background agents as working.
 
 ## Excluded
 

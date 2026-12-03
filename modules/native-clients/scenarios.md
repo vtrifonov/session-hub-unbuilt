@@ -116,3 +116,61 @@ Covers: CLIENT-13
 - Given a repository with many closed pull requests
 - When the operator opens closed ones on the phone
 - Then they load a page at a time
+
+## Questions answered outside the browser follow the web rules
+
+Covers: CLIENT-14, CLIENT-22
+
+- Given an open question with a diagram
+- When the owner answers it from the menu bar tab
+- Then the answer carries the card's revision, the text shows as typed, and the tab points to the web page for the diagram
+
+## The menu bar changes only its switches
+
+Covers: CLIENT-15
+
+- Given the heavy-job limiter is off
+- When the owner enables it from the menu bar
+- Then a confirmation is asked first
+- And the menu bar still offers no way to send a prompt or switch an account
+
+## Automation switches on the phone
+
+Covers: CLIENT-16
+
+- Given a session with two pull requests in a stack
+- When the owner turns on whole-stack auto-merge from the phone and the hub refuses
+- Then the refusal shows only on that screen, with the server's reason
+
+## The phone picks its route
+
+Covers: CLIENT-17
+
+- Given the phone and computer share a local network and the private network is stopped
+- When the app comes to the foreground
+- Then it finds the hub by local discovery, verifies it and connects without pairing again
+- And away from that network it falls back to the private network with the same session selected
+
+## Terminal reading on the phone
+
+Covers: CLIENT-18
+
+- Given a long output in the phone's terminal view
+- When the operator pages up, selects text and returns to live
+- Then the selection stays until dismissed and live output resumes at the cursor
+
+## Ready-to-merge alert
+
+Covers: CLIENT-19, CLIENT-20
+
+- Given alerts are on and a pull request turns ready in the same poll as its approval
+- When the poll runs
+- Then one ready-to-merge alert is raised and no separate review alert
+
+## The menu bar idles
+
+Covers: CLIENT-21
+
+- Given the panel is closed and nothing changed
+- When several polls pass
+- Then the view is not republished and no per-second timer runs

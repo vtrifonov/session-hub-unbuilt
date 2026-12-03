@@ -45,4 +45,29 @@ Every surface shows unknown, stale and refused states in words, never as zero, e
 - **Send popover.** Context line, summary, optional note, show full prompt, error banner, Send or Send again.
 - **Message dialog.** Free-text message, guard warning with two-step release, send history with status chips.
 - **Related menu.** Sibling pull requests by tracker key, shown only when it has items.
-- **Options page.** Hub port, identity display, troubleshooting.
+- **Options page.** Hub port, identity display, troubleshooting, tab reuse switch with allow and block patterns, address redirects, usage log switch with the list of what it records.
+- **Triage button.** Opens the card tab or shows producing with a time limit. States: no linked session, pending, card ready, failed.
+- **Automation controls.** Per-session automatic-send switch, auto-merge switch for the pull request or the stack, a needs line naming what auto-merge waits on, and automatic sends listed on each session row. States: off globally, refused with reason, waiting for the agent.
+- **Linked panel.** Linked sessions with their review thread coverage, the AI review state and the linked work-tracker item.
+- **List page rows.** Mergeable mark or ordered blockers, Resolve and Address nudges, Merge with an in-row confirmation. States: queued, closed or merged (nothing shown), merging, refused with reason, held after merge.
+
+## Owner questions
+
+- **Web questions page and section.** Sections stopped on you, holding up work, answered and session ended, a done view, and an open-count chip in the header and the tab icon. A card shows question, why, evidence with sources, options with effects and the recommendation, a custom answer row, what is blocked and what continues, the session line, an optional diagram and a collapsed transcript tail. Actions: send, Ask back, Change answer, Take back, Send again, Dismiss with a confirmation. States: delivered, waiting with the reason, uncertain, stale card reloaded, queue full, feature off.
+- **Menu bar Questions tab.** Rows with question, session, age and state, the on/off switch, and the same answer view without the transcript tail; points to the web page for diagrams.
+- **Phone Questions tab.** Second tab with an open-count badge, the web page's sections and full answer parity.
+- **Settings.** An owner questions on/off switch on the web page.
+
+## Heavy jobs
+
+- **Dashboard strip.** Slots in use of the limit, waiting count and load; busy and hot states; off and hidden states.
+- **Session badge.** Holding a slot with label and age, or queued with position.
+- **Menu bar Heavy Jobs tab.** Running jobs, waiting jobs with their mode, recent give-ups and the last load escape, the limit switch with an enable confirmation; a click reveals the job's session.
+- **Card.** Long holder or gave up, with a stop action that needs phone approval.
+
+## Additions to other surfaces
+
+- **Usage.** A separate entry for the second coding agent with its own windows, greyed when signed out; connected and working counts per account.
+- **Menu bar settings.** Global switches for automatic sends (with a note on what they send) and for auto-merge.
+- **Phone automation.** A per-session automation menu with automatic-send and auto-merge switches, a whole-stack switch, needs chips and stacked pull request groups; a terminal button on pull request rows.
+- **Phone settings.** Local-network enrollment by pasted payload with a fingerprint to compare; the failing local-network step named.

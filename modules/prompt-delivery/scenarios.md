@@ -130,3 +130,19 @@ Covers: SEND-16, SEND-17
 - When the next retry runs
 - Then the held send ends as not sent and appears in history
 - And a message the hub composed itself is attributed to the system actor
+
+## A fresh session takes its first prompt
+
+Covers: SEND-18
+
+- Given a session started a moment ago with no transcript file yet and a composer holding only spaces
+- When the operator sends a prompt
+- Then the send proceeds instead of reporting an unreadable session
+
+## Hub-composed messages use the guarded path
+
+Covers: SEND-19
+
+- Given an owner answer is due for a session with an unresolved earlier delivery
+- When the hub tries to deliver it
+- Then the send is refused by the same guard an operator's prompt would meet, and nothing is written
